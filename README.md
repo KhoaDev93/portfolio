@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Front-End Developer
 
-## Getting Started
+Modern, dark-themed personal portfolio built with the latest stack: **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion**. Bilingual **EN/VI** with a persistent language toggle.
 
-First, run the development server:
+## ✨ Features
+
+- **Target Cursor** — custom reticle cursor that trails the pointer and locks onto interactive elements (`data-cursor-target`). Auto-disabled on touch devices and for `prefers-reduced-motion`.
+- **Hero** — staggered entrance animation, gradient glow headline, grid backdrop.
+- **About + Logo Loop** — infinite seamless tech-stack marquee, pauses on hover.
+- **Projects Bento Grid** — responsive bento layout with **Laser Flow** animated conic-gradient borders per card (unique color pair each).
+- **Contact** — glowing CTA + social links with hover glow.
+- **i18n EN/VI** — dictionary-based, stored in `localStorage`, no hydration mismatch (`useSyncExternalStore`).
+
+## 🚀 Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint     # eslint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔧 Make it yours
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+|---|---|
+| Name, email, GitHub/LinkedIn, site URL | [`config/site.ts`](config/site.ts) |
+| All EN/VI copy (hero, about, contact…) | [`lib/i18n/dictionaries.ts`](lib/i18n/dictionaries.ts) |
+| Projects (title, description EN/VI, tags, links, bento size, laser colors) | [`data/projects.ts`](data/projects.ts) |
+| Tech stack icons in the logo loop | [`data/tech-stack.ts`](data/tech-stack.ts) |
+| Theme colors (background, accents) | [`app/globals.css`](app/globals.css) `:root` block |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Structure
 
-## Learn More
+```
+app/
+  layout.tsx            # Root layout: fonts, metadata, LanguageProvider, TargetCursor
+  page.tsx              # Single page: Hero → About → Projects → Contact
+  globals.css           # Theme tokens, laser border, logo loop, grid texture
+components/
+  effects/
+    target-cursor.tsx   # Custom reticle cursor (ReactBits "Target Cursor" style)
+    laser-flow-card.tsx # Animated laser border wrapper (ReactBits "Laser Flow" style)
+  layout/               # Navbar (with EN/VI toggle), Footer
+  providers/            # LanguageProvider (i18n context)
+  sections/             # Hero, About, Projects, Contact
+  ui/                   # BentoGrid, LogoLoop, GlowButton, SectionHeading
+config/site.ts          # ← personal info lives here
+data/                   # projects.ts, tech-stack.ts
+lib/
+  i18n/                 # dictionaries (EN/VI) + locale store
+  utils.ts              # cn() helper
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🎨 Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Laser border colors are set per-card via `--laser-color-1/2` CSS variables.
+- Anything marked `data-cursor-target` gets the cursor lock-on effect — add it to new interactive elements.
+- Fonts: Inter + JetBrains Mono (both include the Vietnamese subset).

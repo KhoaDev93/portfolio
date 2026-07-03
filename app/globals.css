@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #05060a;
+  --surface: #0b0d16;
+  --surface-raised: #11141f;
+  --foreground: #e4e8f1;
+  --muted: #8b93a7;
+  --accent: #22d3ee;
+  --accent-secondary: #a78bfa;
+  --edge: rgba(148, 163, 184, 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-edge: var(--edge);
+  --font-sans: var(--font-sans-base);
+  --font-mono: var(--font-mono-base);
+  --animate-logo-scroll: logo-scroll var(--logo-loop-duration, 32s) linear
+    infinite;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes logo-scroll {
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* ---- Custom target cursor: hide the native cursor on precise pointers ---- */
+@media (pointer: fine) {
+  body[data-custom-cursor="true"],
+  body[data-custom-cursor="true"] * {
+    cursor: none !important;
+  }
+}
+
+/* ---- Laser Flow border (animated conic gradient ring + glow) ---- */
+@property --laser-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.laser-card {
+  --laser-color-1: var(--accent);
+  --laser-color-2: var(--accent-secondary);
+  position: relative;
+  isolation: isolate;
+}
+
+.laser-card::before,
+.laser-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--laser-angle),
+    transparent 0%,
+    transparent 60%,
+    var(--laser-color-1) 78%,
+    var(--laser-color-2) 88%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: laser-spin 5s linear infinite;
+  pointer-events: none;
+}
+
+.laser-card::after {
+  filter: blur(10px);
+  opacity: 0.5;
+  transition: opacity 300ms ease;
+}
+
+.laser-card:hover::after {
+  opacity: 1;
+}
+
+.laser-card:hover::before,
+.laser-card:hover::after {
+  animation-duration: 2.2s;
+}
+
+@keyframes laser-spin {
+  to {
+    --laser-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laser-card::before,
+  .laser-card::after {
+    animation: none;
+    background: linear-gradient(
+      135deg,
+      var(--laser-color-1),
+      var(--laser-color-2)
+    );
+    opacity: 0.35;
+  }
+}
+
+/* ---- Logo loop edge fade ---- */
+.logo-loop-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-scroll {
+    animation: none;
+  }
+}
+
+/* ---- Background grid texture ---- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ---- Glowing text ---- */
+.text-glow {
+  text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 55%, transparent);
 }
