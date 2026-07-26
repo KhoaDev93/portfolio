@@ -1,5 +1,7 @@
 # Portfolio — Front-End Developer
 
+**Live:** https://khoapham-dev.vercel.app
+
 Modern, dark-themed personal portfolio built with the latest stack: **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion**. Bilingual **EN/VI** with a persistent language toggle.
 
 ## ✨ Features
