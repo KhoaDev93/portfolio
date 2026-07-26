@@ -45,7 +45,7 @@ app/
   layout.tsx             # Root layout: fonts, metadata, providers, JSON-LD, analytics
   page.tsx               # Single page: Hero → About → Projects → Contact
   globals.css            # Theme tokens, laser border, logo loop, focus ring
-  icon.svg               # Favicon (the avatar)
+  icon.tsx               # Favicon, generated from the resolved avatar
   apple-icon.tsx         # iOS home-screen icon (generated PNG)
   opengraph-image.tsx    # Social share card (generated PNG)
   twitter-image.tsx      # Re-exports the OG card
@@ -74,16 +74,23 @@ Tests live next to the code they cover as `*.test.ts(x)`.
 
 ## 🚢 Deploying
 
+Pushing to `master` deploys automatically via the Vercel GitHub integration;
+GitHub Actions runs lint → typecheck → test → build on the same commit.
+
+To deploy by hand:
+
 ```bash
 npx vercel deploy --prod --yes
 ```
 
-Connect the repo at **Project → Settings → Git** to deploy on every push instead
-(CI runs lint → typecheck → test → build on the same commits).
+Two gotchas worth knowing:
 
-If a freshly deployed URL shows a Vercel login screen, that is **Deployment
-Protection**: only registered production domains are public. Add the domain
-under **Project → Settings → Domains** and promote the deployment.
+- **Let the CLI finish.** Interrupting `vercel deploy` orphans the deployment at
+  status `UNKNOWN` — it never builds, produces no logs, and `vercel promote`
+  rejects it with a 422. A full run takes well under two minutes.
+- **`vercel build` fails locally on Windows** with `EPERM: operation not
+  permitted, symlink` unless Developer Mode is on. That only blocks
+  `--prebuilt` deploys; the normal flow builds on Vercel and is unaffected.
 
 ## 🎨 Notes
 
