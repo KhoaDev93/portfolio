@@ -14,7 +14,6 @@ async function renderWithLinks(links: Record<string, string>) {
   vi.doMock("@/config/site", () => ({
     siteConfig: {
       name: "Test Person",
-      initials: "TP",
       role: "Front-End Developer",
       email: "test@example.com",
       location: "Ho Chi Minh City, Vietnam",
