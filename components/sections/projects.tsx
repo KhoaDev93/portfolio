@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Lock } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { LaserFlowCard } from "@/components/effects/laser-flow-card";
 import { BentoGrid, BentoItem } from "@/components/ui/bento-grid";
@@ -81,6 +81,16 @@ function ProjectCard({ project, index }: ProjectCardProps) {
           <h3 className="text-lg font-semibold transition-colors group-hover:text-accent">
             {project.title}
           </h3>
+          {project.org ? (
+            <p className="mt-1 text-xs font-medium tracking-wide text-accent/80">
+              {project.org}
+            </p>
+          ) : null}
+          {project.role ? (
+            <p className="mt-2 font-mono text-xs text-foreground/70">
+              {project.role[locale]}
+            </p>
+          ) : null}
           <p className="mt-2 grow text-sm leading-relaxed text-muted">
             {project.description[locale]}
           </p>
@@ -120,6 +130,12 @@ function ProjectCard({ project, index }: ProjectCardProps) {
                 <FaGithub aria-hidden className="size-3.5" />
                 {t.projects.sourceCode}
               </a>
+            ) : null}
+            {project.internal && !project.repoUrl ? (
+              <p className="inline-flex items-center gap-1.5 text-xs text-muted">
+                <Lock aria-hidden className="size-3.5" />
+                {t.projects.internalNote}
+              </p>
             ) : null}
           </div>
         </div>

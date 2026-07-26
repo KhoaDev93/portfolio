@@ -9,8 +9,8 @@ export const siteConfig = {
   email: "hello@example.com",
   location: "Ho Chi Minh City, Vietnam",
   links: {
-    github: "https://github.com/your-username",
-    linkedin: "https://www.linkedin.com/in/your-username",
+    github: "https://github.com/KhoaDev93",
+    linkedin: "https://www.linkedin.com/in/pak691993/",
   },
   /** Production URL, used for metadata, sitemap and JSON-LD. */
   url: "https://khoapham-dev.vercel.app",

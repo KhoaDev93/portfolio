@@ -36,7 +36,8 @@ npm run test:coverage  # vitest + coverage report
 | **Your photo** | Drop a square image (400×400+) at `public/avatar.png` — the navbar logo, favicon, Apple touch icon and OG share card all pick it up automatically. Without it, the drawn `public/avatar.svg` is used. |
 | Name, email, GitHub/LinkedIn, site URL | [`config/site.ts`](config/site.ts) |
 | All EN/VI copy (hero, about, contact…) | [`lib/i18n/dictionaries.ts`](lib/i18n/dictionaries.ts) |
-| Projects (title, description EN/VI, tags, links, bento size, laser colors) | [`data/projects.ts`](data/projects.ts) |
+| Work history (role, period, summary, highlights, tech) | [`data/experience.ts`](data/experience.ts) |
+| Projects (title, org, contribution, description EN/VI, tags, links, bento size, laser colors) | [`data/projects.ts`](data/projects.ts) |
 | Tech stack icons in the logo loop | [`data/tech-stack.ts`](data/tech-stack.ts) |
 | Theme colors (background, accents) | [`app/globals.css`](app/globals.css) `:root` block |
 

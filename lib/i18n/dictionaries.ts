@@ -3,6 +3,7 @@ export type Locale = "en" | "vi";
 export interface Dictionary {
   nav: {
     about: string;
+    experience: string;
     projects: string;
     contact: string;
     skipToContent: string;
@@ -27,12 +28,21 @@ export interface Dictionary {
     stackTitle: string;
     stats: readonly { value: string; label: string }[];
   };
+  experience: {
+    title: string;
+    heading: string;
+    description: string;
+    current: string;
+    highlightsLabel: string;
+    educationTitle: string;
+  };
   projects: {
     title: string;
     heading: string;
     description: string;
     liveDemo: string;
     sourceCode: string;
+    internalNote: string;
   };
   contact: {
     title: string;
@@ -50,6 +60,7 @@ export interface Dictionary {
 const en: Dictionary = {
   nav: {
     about: "About",
+    experience: "Experience",
     projects: "Projects",
     contact: "Contact",
     skipToContent: "Skip to content",
@@ -81,18 +92,28 @@ const en: Dictionary = {
     ],
     stackTitle: "Technologies I work with",
     stats: [
-      { value: "3+", label: "Years of experience" },
-      { value: "20+", label: "Projects shipped" },
-      { value: "100%", label: "Passion for craft" },
+      { value: "3+", label: "Years building for production" },
+      { value: "2.5k+", label: "Commits to live codebases" },
+      { value: "15", label: "Shared packages maintained" },
     ],
+  },
+  experience: {
+    title: "Experience",
+    heading: "Where I've been building",
+    description:
+      "Front-end work on production systems serving Vietnam's on-demand logistics market.",
+    current: "Current",
+    highlightsLabel: "Selected work",
+    educationTitle: "Education",
   },
   projects: {
     title: "Projects",
     heading: "Featured work",
     description:
-      "A selection of projects that showcase my approach to building modern web products.",
-    liveDemo: "Live demo",
+      "Production front-ends I've built and maintained — architecture, tooling and interface work.",
+    liveDemo: "Live site",
     sourceCode: "Source",
+    internalNote: "Internal product — source not public",
   },
   contact: {
     title: "Contact",
@@ -111,6 +132,7 @@ const en: Dictionary = {
 const vi: Dictionary = {
   nav: {
     about: "Giới thiệu",
+    experience: "Kinh nghiệm",
     projects: "Dự án",
     contact: "Liên hệ",
     skipToContent: "Chuyển tới nội dung",
@@ -142,18 +164,28 @@ const vi: Dictionary = {
     ],
     stackTitle: "Công nghệ tôi sử dụng",
     stats: [
-      { value: "3+", label: "Năm kinh nghiệm" },
-      { value: "20+", label: "Dự án hoàn thành" },
-      { value: "100%", label: "Đam mê với nghề" },
+      { value: "3+", label: "Năm làm sản phẩm production" },
+      { value: "2.5k+", label: "Commit vào codebase thật" },
+      { value: "15", label: "Package dùng chung đang duy trì" },
     ],
+  },
+  experience: {
+    title: "Kinh nghiệm",
+    heading: "Nơi tôi đang xây dựng sản phẩm",
+    description:
+      "Công việc front-end trên các hệ thống production phục vụ thị trường logistics on-demand tại Việt Nam.",
+    current: "Hiện tại",
+    highlightsLabel: "Công việc tiêu biểu",
+    educationTitle: "Học vấn",
   },
   projects: {
     title: "Dự án",
     heading: "Dự án nổi bật",
     description:
-      "Tuyển chọn những dự án thể hiện cách tôi xây dựng sản phẩm web hiện đại.",
-    liveDemo: "Xem demo",
+      "Các front-end production tôi đã xây dựng và duy trì — kiến trúc, tooling và giao diện.",
+    liveDemo: "Xem website",
     sourceCode: "Mã nguồn",
+    internalNote: "Sản phẩm nội bộ — mã nguồn không công khai",
   },
   contact: {
     title: "Liên hệ",

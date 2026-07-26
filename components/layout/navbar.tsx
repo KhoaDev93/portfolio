@@ -44,6 +44,7 @@ export function Navbar({ avatarSrc = "/avatar.svg" }: NavbarProps) {
 
   const links = [
     { href: "#about", label: t.nav.about },
+    { href: "#experience", label: t.nav.experience },
     { href: "#projects", label: t.nav.projects },
     { href: "#contact", label: t.nav.contact },
   ];

@@ -57,13 +57,13 @@ describe("Projects", () => {
     }
   });
 
-  it("opens external links safely in a new tab", () => {
+  it("opens any external link safely in a new tab", () => {
     renderProjects();
+    // All current work is closed-source, so this guards future public links.
     const externalLinks = screen
-      .getAllByRole("link")
+      .queryAllByRole("link")
       .filter((link) => link.getAttribute("href")?.startsWith("http"));
 
-    expect(externalLinks.length).toBeGreaterThan(0);
     for (const link of externalLinks) {
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
@@ -77,15 +77,48 @@ describe("Projects", () => {
     const repoCount = projects.filter((project) => project.repoUrl).length;
 
     expect(
-      screen.getAllByRole("link", {
+      screen.queryAllByRole("link", {
         name: new RegExp(dictionaries.en.projects.liveDemo),
       }),
     ).toHaveLength(demoCount);
     expect(
-      screen.getAllByRole("link", {
+      screen.queryAllByRole("link", {
         name: new RegExp(dictionaries.en.projects.sourceCode),
       }),
     ).toHaveLength(repoCount);
+  });
+
+  it("says the source is closed whenever there is no repo link", () => {
+    renderProjects();
+    const internalCount = projects.filter(
+      (project) => project.internal && !project.repoUrl,
+    ).length;
+
+    expect(
+      screen.queryAllByText(dictionaries.en.projects.internalNote),
+    ).toHaveLength(internalCount);
+  });
+
+  it("never leaves a card footer with nothing in it", () => {
+    for (const project of projects) {
+      const hasFooterContent =
+        Boolean(project.demoUrl) ||
+        Boolean(project.repoUrl) ||
+        project.internal === true;
+      expect(hasFooterContent, project.id).toBe(true);
+    }
+  });
+
+  it("credits the organisation and states the contribution", () => {
+    renderProjects();
+    for (const project of projects) {
+      if (project.org) {
+        expect(screen.getAllByText(project.org).length).toBeGreaterThan(0);
+      }
+      if (project.role) {
+        expect(screen.getByText(project.role.en)).toBeInTheDocument();
+      }
+    }
   });
 
   it("applies each project's laser colors to the card", () => {

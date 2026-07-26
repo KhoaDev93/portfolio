@@ -18,12 +18,27 @@ describe("projects data", () => {
     }
   });
 
-  it("exposes at least one link per project", () => {
+  it("either links out or is explicitly marked internal", () => {
+    // A card with neither a link nor the internal flag renders a dead footer.
     for (const project of projects) {
+      const hasLink = Boolean(project.demoUrl ?? project.repoUrl);
       expect(
-        project.demoUrl ?? project.repoUrl,
-        `${project.id} has no demo or repo link`,
-      ).toBeDefined();
+        hasLink || project.internal === true,
+        `${project.id} has no link and is not marked internal`,
+      ).toBe(true);
+    }
+  });
+
+  it("attributes internal work to an organisation", () => {
+    for (const project of projects.filter((project) => project.internal)) {
+      expect(project.org, project.id).toBeTruthy();
+    }
+  });
+
+  it("states the contribution in both locales when a role is given", () => {
+    for (const project of projects.filter((project) => project.role)) {
+      expect(project.role!.en.trim(), project.id).not.toBe("");
+      expect(project.role!.vi.trim(), project.id).not.toBe("");
     }
   });
 
@@ -51,9 +66,17 @@ describe("projects data", () => {
   });
 
   it("keeps the bento grid balanced", () => {
-    // Two full-width tiles in a 3-column grid is what the layout is tuned for.
     const large = projects.filter((project) => project.size === "large");
     expect(large.length).toBeGreaterThanOrEqual(1);
     expect(large.length).toBeLessThan(projects.length);
+  });
+
+  it("fills whole bento rows", () => {
+    // Large tiles span 2 of the 3 columns, small tiles span 1.
+    const columns = projects.reduce(
+      (total, project) => total + (project.size === "large" ? 2 : 1),
+      0,
+    );
+    expect(columns % 3, `${columns} columns leaves a ragged last row`).toBe(0);
   });
 });
