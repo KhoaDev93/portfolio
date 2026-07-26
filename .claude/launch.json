@@ -6,6 +6,15 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "boardgame-buddy-web",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd /d E:\\Work\\app\\boardgame_buddy && C:\\flutter\\bin\\flutter.bat run -d web-server --web-port 5317"
+      ],
+      "port": 5317
     }
   ]
 }

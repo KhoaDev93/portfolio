@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
-      <main className="grow">
+      <main id="main" className="grow">
         <Hero />
         <About />
         <Projects />

@@ -5,11 +5,11 @@ export interface Dictionary {
     about: string;
     projects: string;
     contact: string;
+    skipToContent: string;
   };
   hero: {
     badge: string;
     greeting: string;
-    role: string;
     headlineTop: string;
     headlineHighlight: string;
     headlineBottom: string;
@@ -52,11 +52,11 @@ const en: Dictionary = {
     about: "About",
     projects: "Projects",
     contact: "Contact",
+    skipToContent: "Skip to content",
   },
   hero: {
     badge: "Available for new opportunities",
     greeting: "Hi there, I'm",
-    role: "Front-End Developer",
     headlineTop: "I build",
     headlineHighlight: "high-performance",
     headlineBottom: "web experiences.",
@@ -113,11 +113,11 @@ const vi: Dictionary = {
     about: "Giới thiệu",
     projects: "Dự án",
     contact: "Liên hệ",
+    skipToContent: "Chuyển tới nội dung",
   },
   hero: {
     badge: "Sẵn sàng cho cơ hội mới",
     greeting: "Xin chào, tôi là",
-    role: "Front-End Developer",
     headlineTop: "Tôi xây dựng trải nghiệm web",
     headlineHighlight: "hiệu năng cao",
     headlineBottom: "và tinh tế.",

@@ -61,7 +61,7 @@ export function Contact() {
                   rel="noopener noreferrer"
                   aria-label={link.name}
                   data-cursor-target
-                  className="group flex size-12 items-center justify-center rounded-xl border border-edge bg-surface transition-all duration-300 hover:border-accent/50 hover:shadow-[0_0_24px_-6px_var(--accent)]"
+                  className="focus-ring group flex size-12 items-center justify-center rounded-xl border border-edge bg-surface transition-all duration-300 hover:border-accent/50 hover:shadow-[0_0_24px_-6px_var(--accent)]"
                 >
                   <link.icon
                     aria-hidden

@@ -14,8 +14,8 @@ export const siteConfig = {
     github: "https://github.com/your-username",
     linkedin: "https://www.linkedin.com/in/your-username",
   },
-  /** Production URL, used for metadata. */
-  url: "https://your-domain.com",
+  /** Production URL, used for metadata, sitemap and JSON-LD. */
+  url: "https://portfolio-psi-lake-44.vercel.app",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

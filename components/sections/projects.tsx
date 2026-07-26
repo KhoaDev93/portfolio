@@ -103,7 +103,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor-target
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent transition-opacity hover:opacity-80"
+                className="focus-ring inline-flex items-center gap-1.5 rounded text-xs font-semibold text-accent transition-opacity hover:opacity-80"
               >
                 <ExternalLink aria-hidden className="size-3.5" />
                 {t.projects.liveDemo}
@@ -115,7 +115,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor-target
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted transition-colors hover:text-foreground"
+                className="focus-ring inline-flex items-center gap-1.5 rounded text-xs font-semibold text-muted transition-colors hover:text-foreground"
               >
                 <FaGithub aria-hidden className="size-3.5" />
                 {t.projects.sourceCode}

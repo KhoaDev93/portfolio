@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const glowButtonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+  "focus-ring inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all duration-300",
   {
     variants: {
       variant: {

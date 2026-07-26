@@ -10,14 +10,21 @@ Modern, dark-themed personal portfolio built with the latest stack: **Next.js 16
 - **Projects Bento Grid** — responsive bento layout with **Laser Flow** animated conic-gradient borders per card (unique color pair each).
 - **Contact** — glowing CTA + social links with hover glow.
 - **i18n EN/VI** — dictionary-based, stored in `localStorage`, no hydration mismatch (`useSyncExternalStore`).
+- **Responsive nav** — hamburger menu below `md`, closes on Escape, link click, or resize to desktop.
+- **Accessible** — skip-to-content link, visible focus rings on every interactive element, one `h1` per page, AA contrast.
+- **SEO ready** — generated OG/Twitter card, `sitemap.xml`, `robots.txt`, web manifest, Apple touch icon, JSON-LD `Person` schema.
+- **Tested** — 85 Vitest specs at ~86% statement coverage, wired into GitHub Actions CI.
 
 ## 🚀 Getting started
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm run lint     # eslint
+npm run dev            # http://localhost:3000
+npm run build          # production build
+npm run lint           # eslint
+npm run typecheck      # tsc --noEmit
+npm run test           # vitest run
+npm run test:coverage  # vitest + coverage report
 ```
 
 ## 🔧 Make it yours
@@ -34,23 +41,35 @@ npm run lint     # eslint
 
 ```
 app/
-  layout.tsx            # Root layout: fonts, metadata, LanguageProvider, TargetCursor
-  page.tsx              # Single page: Hero → About → Projects → Contact
-  globals.css           # Theme tokens, laser border, logo loop, grid texture
+  layout.tsx             # Root layout: fonts, metadata, providers, JSON-LD, analytics
+  page.tsx               # Single page: Hero → About → Projects → Contact
+  globals.css            # Theme tokens, laser border, logo loop, focus ring
+  icon.svg               # Favicon (the avatar)
+  apple-icon.tsx         # iOS home-screen icon (generated PNG)
+  opengraph-image.tsx    # Social share card (generated PNG)
+  twitter-image.tsx      # Re-exports the OG card
+  sitemap.ts robots.ts manifest.ts
 components/
   effects/
-    target-cursor.tsx   # Custom reticle cursor (ReactBits "Target Cursor" style)
-    laser-flow-card.tsx # Animated laser border wrapper (ReactBits "Laser Flow" style)
-  layout/               # Navbar (with EN/VI toggle), Footer
-  providers/            # LanguageProvider (i18n context)
-  sections/             # Hero, About, Projects, Contact
-  ui/                   # BentoGrid, LogoLoop, GlowButton, SectionHeading
-config/site.ts          # ← personal info lives here
-data/                   # projects.ts, tech-stack.ts
+    target-cursor.tsx    # Custom reticle cursor (ReactBits "Target Cursor" style)
+    laser-flow-card.tsx  # Animated laser border wrapper (ReactBits "Laser Flow" style)
+    chibi-avatar.tsx     # Hero illustration (inline SVG)
+  layout/                # Navbar (+ mobile menu, EN/VI toggle), Footer, SkipLink
+  providers/             # LanguageProvider (i18n context)
+  sections/              # Hero, About, Projects, Contact
+  seo/                   # PersonSchema (JSON-LD)
+  ui/                    # BentoGrid, LogoLoop, GlowButton, SectionHeading
+config/site.ts           # ← personal info lives here
+data/                    # projects.ts, tech-stack.ts
 lib/
-  i18n/                 # dictionaries (EN/VI) + locale store
-  utils.ts              # cn() helper
+  i18n/                  # dictionaries (EN/VI) + locale store
+  utils.ts               # cn() helper
+public/avatar.svg        # Source of truth for favicon + OG card
+vitest.config.mts        # Test runner config
+.github/workflows/ci.yml # Lint → typecheck → test → build
 ```
+
+Tests live next to the code they cover as `*.test.ts(x)`.
 
 ## 🎨 Notes
 

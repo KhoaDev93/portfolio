@@ -134,7 +134,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4, duration: 0.8 }}
-        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-muted transition-colors hover:text-accent"
+        className="focus-ring absolute bottom-6 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 text-muted transition-colors hover:text-accent"
       >
         <motion.span
           animate={{ y: [0, 8, 0] }}
