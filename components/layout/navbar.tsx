@@ -11,7 +11,12 @@ import { cn } from "@/lib/utils";
 
 const LOCALES: readonly Locale[] = ["en", "vi"];
 
-export function Navbar() {
+interface NavbarProps {
+  /** Resolved by the server via `resolveAvatar()`; see lib/avatar.ts. */
+  avatarSrc?: string;
+}
+
+export function Navbar({ avatarSrc = "/avatar.svg" }: NavbarProps) {
   const { locale, setLocale, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -61,7 +66,7 @@ export function Navbar() {
           className="focus-ring shrink-0 rounded-full ring-1 ring-accent/40 transition-shadow hover:shadow-[0_0_18px_-4px_var(--accent)]"
         >
           <Image
-            src="/avatar.svg"
+            src={avatarSrc}
             alt=""
             width={36}
             height={36}

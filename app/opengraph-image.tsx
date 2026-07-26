@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { resolveAvatar } from "@/lib/avatar";
 import { siteConfig } from "@/config/site";
 
 export const alt = `${siteConfig.name} — ${siteConfig.role}`;
@@ -9,8 +8,7 @@ export const contentType = "image/png";
 
 /** Social share card: avatar + name + role, matching the site's dark theme. */
 export default function OpenGraphImage() {
-  const avatar = readFileSync(join(process.cwd(), "public", "avatar.svg"));
-  const avatarSrc = `data:image/svg+xml;base64,${avatar.toString("base64")}`;
+  const { dataUri } = resolveAvatar();
 
   return new ImageResponse(
     (
@@ -29,7 +27,7 @@ export default function OpenGraphImage() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={avatarSrc}
+          src={dataUri}
           alt=""
           width={300}
           height={300}

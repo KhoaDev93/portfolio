@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { setStoredLocale } from "@/lib/i18n/locale-store";
+import { siteConfig } from "@/config/site";
 import { Navbar } from "./navbar";
 
 // The locale store memoizes its snapshot in module scope, so a test that
@@ -21,6 +22,26 @@ function renderNavbar() {
 }
 
 describe("Navbar", () => {
+  it("renders the avatar logo from the resolved source", () => {
+    render(
+      <LanguageProvider>
+        <Navbar avatarSrc="/avatar.png" />
+      </LanguageProvider>,
+    );
+
+    const logo = screen.getByRole("link", { name: siteConfig.name });
+    expect(logo.querySelector("img")?.getAttribute("src")).toContain(
+      "avatar.png",
+    );
+  });
+
+  it("keeps the logo from being squashed by the flex row", () => {
+    renderNavbar();
+    expect(
+      screen.getByRole("link", { name: siteConfig.name }).className,
+    ).toContain("shrink-0");
+  });
+
   // The header mounts behind a framer-motion fade (initial opacity 0), so
   // assert presence rather than computed visibility.
   it("renders the section links in English by default", () => {

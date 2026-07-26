@@ -1,14 +1,12 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { resolveAvatar } from "@/lib/avatar";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
 /** iOS home-screen icon — Apple requires a raster image, so it's rendered here. */
 export default function AppleIcon() {
-  const avatar = readFileSync(join(process.cwd(), "public", "avatar.svg"));
-  const avatarSrc = `data:image/svg+xml;base64,${avatar.toString("base64")}`;
+  const { dataUri } = resolveAvatar();
 
   return new ImageResponse(
     (
@@ -23,7 +21,7 @@ export default function AppleIcon() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={avatarSrc} alt="" width={180} height={180} />
+        <img src={dataUri} alt="" width={180} height={180} />
       </div>
     ),
     size,
