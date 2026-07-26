@@ -60,7 +60,7 @@ components/
     chibi-avatar.tsx     # Hero illustration (inline SVG)
   layout/                # Navbar (+ mobile menu, EN/VI toggle), Footer, SkipLink
   providers/             # LanguageProvider (i18n context)
-  sections/              # Hero, About, Projects, Contact
+  sections/              # Hero, About, Experience, Projects, Contact
   seo/                   # PersonSchema (JSON-LD)
   ui/                    # BentoGrid, LogoLoop, GlowButton, SectionHeading
 config/site.ts           # ← personal info lives here
