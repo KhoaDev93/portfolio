@@ -31,6 +31,7 @@ npm run test:coverage  # vitest + coverage report
 
 | What | Where |
 |---|---|
+| **Your photo** | Drop a square image (400×400+) at `public/avatar.png` — the navbar logo, favicon, Apple touch icon and OG share card all pick it up automatically. Without it, the drawn `public/avatar.svg` is used. |
 | Name, email, GitHub/LinkedIn, site URL | [`config/site.ts`](config/site.ts) |
 | All EN/VI copy (hero, about, contact…) | [`lib/i18n/dictionaries.ts`](lib/i18n/dictionaries.ts) |
 | Projects (title, description EN/VI, tags, links, bento size, laser colors) | [`data/projects.ts`](data/projects.ts) |
@@ -70,6 +71,19 @@ vitest.config.mts        # Test runner config
 ```
 
 Tests live next to the code they cover as `*.test.ts(x)`.
+
+## 🚢 Deploying
+
+```bash
+npx vercel deploy --prod --yes
+```
+
+Connect the repo at **Project → Settings → Git** to deploy on every push instead
+(CI runs lint → typecheck → test → build on the same commits).
+
+If a freshly deployed URL shows a Vercel login screen, that is **Deployment
+Protection**: only registered production domains are public. Add the domain
+under **Project → Settings → Domains** and promote the deployment.
 
 ## 🎨 Notes
 
