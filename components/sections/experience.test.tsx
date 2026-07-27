@@ -41,12 +41,14 @@ describe("Experience", () => {
     }
   });
 
-  it("shows company, location and period", () => {
+  it("shows company, location and period for every role", () => {
     renderExperience();
-    const item = experience[0];
-    expect(screen.getByText(item.company)).toBeInTheDocument();
-    expect(screen.getByText(item.location)).toBeInTheDocument();
-    expect(screen.getByText(item.period.en)).toBeInTheDocument();
+    for (const item of experience) {
+      expect(screen.getByText(item.company)).toBeInTheDocument();
+      // Roles can share a location, so match all occurrences.
+      expect(screen.getAllByText(item.location).length).toBeGreaterThan(0);
+      expect(screen.getByText(item.period.en)).toBeInTheDocument();
+    }
   });
 
   it("badges the current role", () => {

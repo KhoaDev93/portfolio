@@ -89,4 +89,47 @@ export const experience: readonly ExperienceItem[] = [
     ],
     current: true,
   },
+  {
+    id: "vgames",
+    company: "Vgames Studio",
+    role: {
+      en: "Web3 / Blockchain Front-End Developer",
+      vi: "Web3 / Blockchain Front-End Developer",
+    },
+    period: {
+      en: "2022 — 2023",
+      vi: "2022 — 2023",
+    },
+    location: "Ho Chi Minh City, Vietnam",
+    summary: {
+      en: "Vgames Studio is a mobile game studio in Ho Chi Minh City and Singapore with over 50 million downloads across its titles. I led the front-end of the Web3 dapp for Heroes TD, its blockchain tower-defense game.",
+      vi: "Vgames Studio là studio game mobile tại TP. Hồ Chí Minh và Singapore với hơn 50 triệu lượt tải. Tôi phụ trách chính front-end của dapp Web3 cho Heroes TD — tựa game thủ thành trên blockchain của studio.",
+    },
+    highlights: {
+      en: [
+        "Built most of the dapp front-end: roughly 1,600 TypeScript files across 55 feature modules.",
+        "Shipped the DeFi surface — token swap, liquidity pools, yield farms, IDO, vesting, lottery, predictions and trading competitions — extending the Uniswap V2 / PancakeSwap architecture.",
+        "Built the GameFi surface the game actually needed: hero NFT marketplace, blind and mystery boxes, guilds, staking pools, a referral programme and five separate leaderboards.",
+        "Wired wallet connectivity through web3-react — MetaMask, WalletConnect and Binance Chain Wallet — with on-chain reads and writes via ethers.js against 159 contract ABI definitions on BNB Chain.",
+        "Managed multi-language delivery through Crowdin and shipped via GitLab CI.",
+      ],
+      vi: [
+        "Xây phần lớn front-end của dapp: khoảng 1.600 file TypeScript trên 55 module tính năng.",
+        "Hoàn thiện mảng DeFi — swap token, liquidity pool, yield farm, IDO, vesting, xổ số, predictions và trading competition — mở rộng từ kiến trúc Uniswap V2 / PancakeSwap.",
+        "Xây mảng GameFi riêng cho game: marketplace NFT tướng, blind box và mystery box, guild, staking pool, chương trình giới thiệu và năm loại bảng xếp hạng.",
+        "Kết nối ví qua web3-react — MetaMask, WalletConnect, Binance Chain Wallet — đọc/ghi on-chain bằng ethers.js với 159 định nghĩa ABI hợp đồng trên BNB Chain.",
+        "Quản lý đa ngôn ngữ qua Crowdin và phát hành qua GitLab CI.",
+      ],
+    },
+    tech: [
+      "React",
+      "TypeScript",
+      "ethers.js",
+      "web3-react",
+      "BNB Chain",
+      "Redux Toolkit",
+      "GraphQL",
+      "Chakra UI",
+    ],
+  },
 ] as const;

@@ -92,7 +92,7 @@ const en: Dictionary = {
     ],
     stackTitle: "Technologies I work with",
     stats: [
-      { value: "3+", label: "Years building for production" },
+      { value: "4+", label: "Years building for production" },
       { value: "2.5k+", label: "Commits to live codebases" },
       { value: "15", label: "Shared packages maintained" },
     ],
@@ -101,7 +101,7 @@ const en: Dictionary = {
     title: "Experience",
     heading: "Where I've been building",
     description:
-      "Front-end work on production systems serving Vietnam's on-demand logistics market.",
+      "Front-end work on production systems — from Vietnam's on-demand logistics market to Web3 gaming.",
     current: "Current",
     highlightsLabel: "Selected work",
     educationTitle: "Education",
@@ -164,7 +164,7 @@ const vi: Dictionary = {
     ],
     stackTitle: "Công nghệ tôi sử dụng",
     stats: [
-      { value: "3+", label: "Năm làm sản phẩm production" },
+      { value: "4+", label: "Năm làm sản phẩm production" },
       { value: "2.5k+", label: "Commit vào codebase thật" },
       { value: "15", label: "Package dùng chung đang duy trì" },
     ],
@@ -173,7 +173,7 @@ const vi: Dictionary = {
     title: "Kinh nghiệm",
     heading: "Nơi tôi đang xây dựng sản phẩm",
     description:
-      "Công việc front-end trên các hệ thống production phục vụ thị trường logistics on-demand tại Việt Nam.",
+      "Công việc front-end trên các hệ thống production — từ thị trường logistics on-demand Việt Nam đến Web3 gaming.",
     current: "Hiện tại",
     highlightsLabel: "Công việc tiêu biểu",
     educationTitle: "Học vấn",
